@@ -1,0 +1,327 @@
+@import url('https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root {
+  --night: #14162B;
+  --night-deep: #0D0E1F;
+  --panel: #1F2447;
+  --panel-light: #262B52;
+  --cream: #F5F1E8;
+  --cream-dim: #C9C5BC;
+
+  --coral: #EF6F6C;
+  --marigold: #F2A93B;
+  --teal: #3EC1B3;
+
+  --coral-deep: #C8504E;
+  --marigold-deep: #C9861F;
+  --teal-deep: #2A9186;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(242, 169, 59, 0.06), transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(62, 193, 179, 0.06), transparent 45%),
+    var(--night);
+  color: var(--cream);
+  font-family: 'Space Grotesk', sans-serif;
+  padding: 48px 20px 80px;
+}
+
+#f-col {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+}
+
+/* ---------- Marquee welcome sign ---------- */
+
+#welcome {
+  position: relative;
+  background: var(--night-deep);
+  border: 3px solid var(--marigold);
+  border-radius: 18px;
+  padding: 28px 56px;
+  box-shadow:
+    0 0 0 6px var(--night),
+    0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+#welcome::before,
+#welcome::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  border-radius: 12px;
+  background-image: radial-gradient(circle, var(--marigold) 3px, transparent 3.5px);
+  background-size: 26px 26px;
+  background-repeat: repeat-x;
+  background-position: left top, left bottom;
+  height: 6px;
+  bottom: auto;
+  animation: twinkle 1.6s infinite steps(2);
+}
+
+#welcome::after {
+  top: auto;
+  bottom: 8px;
+  animation-delay: 0.4s;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+#welcome h1 {
+  margin: 0;
+  font-family: 'Bungee', cursive;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  letter-spacing: 0.03em;
+  text-align: center;
+  color: var(--cream);
+  text-shadow:
+    0 0 12px rgba(242, 169, 59, 0.5),
+    3px 3px 0 var(--coral-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #welcome::before,
+  #welcome::after {
+    animation: none;
+  }
+}
+
+/* ---------- Booths row ---------- */
+
+#joke,
+#science,
+#quotes {
+  flex: 1 1 280px;
+  min-width: 260px;
+  max-width: 340px;
+  background: var(--panel);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease;
+}
+
+#joke:hover,
+#science:hover,
+#quotes:hover {
+  transform: translateY(-6px);
+}
+
+/* Layout the three booths side by side */
+#f-col > #joke,
+#f-col > #science,
+#f-col > #quotes {
+  display: inline-flex;
+}
+
+/* Wrap booths in a row via a generated flex context */
+#joke, #science, #quotes {
+  scroll-snap-align: start;
+}
+
+/* Striped awnings — each booth gets its own accent */
+#joke-text,
+#science-text,
+#quotes-text {
+  margin: 0;
+  padding: 22px 20px 20px;
+  font-family: 'Bungee', cursive;
+  font-size: 1.05rem;
+  text-align: center;
+  color: var(--night-deep);
+  position: relative;
+}
+
+#joke-text {
+  background: repeating-linear-gradient(
+    115deg,
+    var(--coral) 0px, var(--coral) 26px,
+    var(--coral-deep) 26px, var(--coral-deep) 52px
+  );
+}
+
+#science-text {
+  background: repeating-linear-gradient(
+    115deg,
+    var(--teal) 0px, var(--teal) 26px,
+    var(--teal-deep) 26px, var(--teal-deep) 52px
+  );
+}
+
+#quotes-text {
+  background: repeating-linear-gradient(
+    115deg,
+    var(--marigold) 0px, var(--marigold) 26px,
+    var(--marigold-deep) 26px, var(--marigold-deep) 52px
+  );
+}
+
+/* Scalloped awning edge */
+#joke-text::after,
+#science-text::after,
+#quotes-text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -11px;
+  height: 12px;
+  background-image: radial-gradient(circle at 50% 0, var(--panel) 60%, transparent 62%);
+  background-size: 24px 24px;
+  background-repeat: repeat-x;
+}
+
+/* Booth window / content */
+#joke-section,
+#science-section,
+#quotes-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 30px 22px 26px;
+  background: var(--panel-light);
+  margin: 14px 14px 0;
+  border-radius: 12px 12px 0 0;
+}
+
+#joked,
+#scienced,
+#quoted {
+  margin: 0;
+  min-height: 64px;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--cream);
+  text-align: center;
+}
+
+#quoted {
+  font-style: italic;
+}
+
+#author {
+  margin: -8px 0 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--marigold);
+  text-align: center;
+}
+
+/* Placeholder text before first click */
+#joked:empty::before {
+  content: "Pull the lever for a laugh.";
+  color: var(--cream-dim);
+}
+#scienced:empty::before {
+  content: "Pull the lever for a fact.";
+  color: var(--cream-dim);
+}
+#quoted:empty::before {
+  content: "Pull the lever for wisdom.";
+  color: var(--cream-dim);
+}
+
+/* ---------- Arcade-style buttons ---------- */
+
+#joke-button,
+#science-button,
+#quotes-button {
+  align-self: center;
+  margin-bottom: -14px;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: none;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--night-deep);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+#joke-button {
+  background: var(--coral);
+  box-shadow: 0 8px 0 var(--coral-deep), 0 14px 20px rgba(0, 0, 0, 0.4);
+}
+
+#science-button {
+  background: var(--teal);
+  box-shadow: 0 8px 0 var(--teal-deep), 0 14px 20px rgba(0, 0, 0, 0.4);
+}
+
+#quotes-button {
+  background: var(--marigold);
+  box-shadow: 0 8px 0 var(--marigold-deep), 0 14px 20px rgba(0, 0, 0, 0.4);
+}
+
+#joke-button:hover,
+#science-button:hover,
+#quotes-button:hover {
+  transform: translateY(2px);
+}
+
+#joke-button:active {
+  transform: translateY(8px);
+  box-shadow: 0 0 0 var(--coral-deep);
+}
+#science-button:active {
+  transform: translateY(8px);
+  box-shadow: 0 0 0 var(--teal-deep);
+}
+#quotes-button:active {
+  transform: translateY(8px);
+  box-shadow: 0 0 0 var(--marigold-deep);
+}
+
+#joke-button:focus-visible,
+#science-button:focus-visible,
+#quotes-button:focus-visible {
+  outline: 3px solid var(--cream);
+  outline-offset: 4px;
+}
+
+/* ---------- Row layout for booths ---------- */
+
+body #f-col {
+  flex-direction: column;
+}
+
+@media (min-width: 720px) {
+  #f-col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-areas:
+      "welcome welcome welcome"
+      "joke science quotes";
+    align-items: start;
+    gap: 40px 24px;
+  }
+
+  #welcome { grid-area: welcome; justify-self: center; }
+  #joke { grid-area: joke; max-width: none; }
+  #science { grid-area: science; max-width: none; }
+  #quotes { grid-area: quotes; max-width: none; }
+}
